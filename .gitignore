@@ -1,0 +1,40 @@
+# ============================
+# 题库练习软件 .gitignore
+# ============================
+
+# 题库文件（用户本地私有数据，不上传）
+questions/*
+!questions/.gitkeep
+
+# Python 字节码
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+*.egg
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.workbuddy/
+
+
+# macOS
+.DS_Store
+Thumbs.db
+
+# 打包产物
+dist/
+build/
+*.spec
+
+# else
+extras/
