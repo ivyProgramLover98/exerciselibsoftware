@@ -43,7 +43,7 @@ COLOR_PARTIAL     = "#fd7e14"   # 橙色——部分正确
 COLOR_SELECTED    = "#0d6efd"   # 蓝色——当前题目
 COLOR_UNANSWERED  = "#6c757d"   # 灰色——未作答
 COLOR_ANSWERED    = "#140974"   # 深蓝色——已作答（延迟反馈）
-
+COLOR_NORMAL      = "#20BFDF"  # 淡蓝色——正常
 
 @trace
 def apply_theme():

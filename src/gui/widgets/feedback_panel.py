@@ -6,7 +6,7 @@ from ...engine.scorer import ScoreResult
 from ..theme import (
     FONT_SUBTITLE, FONT_BODY, FONT_SMALL, FONT_OPTION,
     CORNER_RADIUS_MEDIUM, PAD_MEDIUM, PAD_SMALL,
-    COLOR_CORRECT, COLOR_WRONG, COLOR_PARTIAL,
+    COLOR_CORRECT, COLOR_WRONG, COLOR_PARTIAL,COLOR_NORMAL
 )
 from ...utils.tracer import trace
 
@@ -104,19 +104,18 @@ class FeedbackPanel(ctk.CTkFrame):
             answer_text = f"正确答案：{q.answer}"
 
         self.configure(border_color=fg_color, border_width=2)
-
         self._icon_label.configure(text=icon+status_text+score_text, text_color=fg_color)
 
 
         if answer_text:
-            self._answer_label.configure(text=answer_text)
+            self._answer_label.configure(text=answer_text, text_color=COLOR_NORMAL)
             self._answer_label.pack(anchor="w", padx=PAD_MEDIUM, pady=(0, PAD_SMALL))
         else:
             self._answer_label.pack_forget()
 
         if q.explanation:
             self._explain_title.pack(anchor="w", padx=PAD_MEDIUM)
-            self._explain_label.configure(text=q.explanation)
+            self._explain_label.configure(text=q.explanation, text_color=COLOR_NORMAL)
             self._explain_label.pack(anchor="w", padx=PAD_MEDIUM, pady=(0, PAD_MEDIUM))
         else:
             self._explain_label.pack_forget()

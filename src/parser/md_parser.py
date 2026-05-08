@@ -80,6 +80,7 @@ def _clean_stem(stem: str) -> str:
     """清理题干：移除多余换行，合并为单行（保留段落用 \n 分隔）"""
     # 移除多余的连续空行
     stem = re.sub(r"\n{3,}", "\n\n", stem)
+    stem = re.sub(" ","", stem)
     return stem.strip()
 
 

@@ -5,7 +5,7 @@ import customtkinter as ctk
 from ..theme import (
     FONT_TITLE, FONT_SUBTITLE, FONT_BODY, FONT_SMALL, FONT_OPTION,
     CORNER_RADIUS_LARGE, CORNER_RADIUS_MEDIUM, PAD_MEDIUM, PAD_SMALL, PAD_LARGE,
-    BUTTON_HEIGHT, COLOR_CORRECT, COLOR_WRONG, COLOR_PARTIAL,
+    BUTTON_HEIGHT, COLOR_CORRECT, COLOR_WRONG, COLOR_PARTIAL,COLOR_NORMAL
 )
 from ..widgets.score_panel import ScorePanel
 from ...utils.tracer import trace
@@ -193,13 +193,13 @@ class ResultPage(ctk.CTkFrame):
 
             ctk.CTkLabel(
                 card, text="📝 解析", font=FONT_SMALL,
-                text_color=("gray50", "gray40")
+                text_color=COLOR_NORMAL
             ).pack(anchor="w", padx=PAD_MEDIUM, pady=(0, 2))
 
             ctk.CTkLabel(
                 card, text=q.explanation, font=FONT_OPTION,
                 anchor="w", justify="left", wraplength=600,
-                text_color=("gray50", "gray40")
+                text_color=COLOR_NORMAL
             ).pack(fill="x", padx=PAD_MEDIUM, pady=(0, PAD_SMALL))
 
     @trace
