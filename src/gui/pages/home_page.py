@@ -1,11 +1,13 @@
 """首页：选题库、选模式、开始答题"""
 
 import os
+import tkinter as tk
+from tkinter import filedialog
 import customtkinter as ctk
 
 from ..theme import (
     FONT_TITLE, FONT_SUBTITLE, FONT_BODY, FONT_SMALL,
-    CORNER_RADIUS_LARGE, PAD_MEDIUM, PAD_LARGE, BUTTON_HEIGHT,
+    CORNER_RADIUS_LARGE, PAD_MEDIUM, PAD_LARGE, BUTTON_HEIGHT,PAD_SMALL
 )
 from ...parser import md_parser
 from ...engine.filter import QuizMode
@@ -50,7 +52,36 @@ class HomePage(ctk.CTkFrame):
         )
         title.pack(pady=(0, PAD_LARGE))
 
-        # ---- 题库选择 ----
+        # ---- 题库目录 ----
+        dir_label = ctk.CTkLabel(inner, text="题库目录", font=FONT_BODY)
+        dir_label.pack(anchor="w", pady=(PAD_MEDIUM, 4))
+
+        dir_frame = ctk.CTkFrame(inner, fg_color="transparent")
+        dir_frame.pack(fill="x", pady=(0, PAD_MEDIUM))
+
+        self._dir_var = ctk.StringVar(value=self.questions_folder)
+        self._dir_entry = ctk.CTkEntry(
+            dir_frame,
+            textvariable=self._dir_var,
+            font=FONT_SMALL,
+            height=32,
+            corner_radius=CORNER_RADIUS_LARGE - 2,
+            state="readonly",
+        )
+        self._dir_entry.pack(side="left", fill="x", expand=True, padx=(0, PAD_SMALL))
+
+        self._browse_btn = ctk.CTkButton(
+            dir_frame,
+            text="浏览...",
+            width=80,
+            height=32,
+            font=FONT_SMALL,
+            corner_radius=CORNER_RADIUS_LARGE - 2,
+            command=self._on_browse,
+        )
+        self._browse_btn.pack(side="right")
+
+        # ---- 题库文件 ----
         bank_label = ctk.CTkLabel(inner, text="题库文件", font=FONT_BODY)
         bank_label.pack(anchor="w", pady=(PAD_MEDIUM, 4))
 
@@ -147,25 +178,39 @@ class HomePage(ctk.CTkFrame):
 
     @trace
     def _load_banks(self):
-        """加载题库列表"""
+        """加载当前目录下的题库列表"""
+        folder = self._dir_var.get()
         try:
-            files = md_parser.list_banks(self.questions_folder)
+            files = md_parser.list_banks(folder)
             if not files:
                 self._bank_option.configure(values=["（未找到题库文件）"])
                 self._bank_var.set("（未找到题库文件）")
+                self._selected_file = None
                 return
-            names = [str(f.relative_to(self.questions_folder)) for f in files]
+            names = [str(f.relative_to(folder)) for f in files]
             self._bank_option.configure(values=names)
             self._bank_var.set(names[0])
             self._selected_file = names[0]
-            # self._on_bank_selected(names[0])
         except Exception as e:
             self._bank_option.configure(values=[f"加载失败：{e}"])
+            self._selected_file = None
+
+    @trace
+    def _on_browse(self):
+        """弹出目录选择对话框"""
+        folder = filedialog.askdirectory(
+            initialdir=self._dir_var.get(),
+            title="选择题库目录",
+        )
+        if folder:
+            self._dir_var.set(folder)
+            self._load_banks()
 
     @trace
     def _on_bank_selected(self, value: str):
         self._selected_file = value
-        file_path = os.path.join(self.questions_folder, value)
+        folder = self._dir_var.get()
+        file_path = os.path.join(folder, value)
         print(file_path)
         qs, ws = md_parser.parse_file(file_path)
         self._all_questions = qs
